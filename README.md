@@ -63,14 +63,14 @@ The root page (`buildRootPage`) has none of this yet.
 - `build.js` — build script (Node.js, zero dependencies)
 - `template/index.html` — shared HTML template with `{{placeholders}}`
 - `template/styles.css` — shared CSS (ambient effects, layout, modal, responsive)
-- `template/app.js` — shared JS (provider registry, click delegation, hover moods, modal)
+- `template/app.js` — shared JS (provider registry, click delegation, hover moods, modals)
 - `assets/` — shared static assets (logo, favicon, photos, HubSpot badges)
 - `docs/` — build output, deployed via GitHub Pages
 
 ## Booking Providers
 
 ### Google Calendar
-Uses Google's official scheduling button script. Renders a hidden button, delegates custom card clicks to it, which opens Google's native in-page modal.
+The card opens our own modal, which frames the appointment page (`url`, with `?gv=true`) and loads it on first open. Google's scheduling-button popup is not used: since December 2026 its stylesheet paints the popup with a colour variable it never defines, so on this dark page the popup turned see-through, and its fixed 72px margins left a phone about 250px of calendar.
 
 ### HubSpot
 Uses HubSpot's MeetingsEmbed script inside a custom modal overlay. The iframe loads on page load; clicking the booking card shows the modal.

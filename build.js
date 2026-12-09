@@ -311,21 +311,11 @@ function buildEmailPanel(person) {
 // Provider-specific HTML
 // ---------------------------------------------------------------------------
 
-function buildProviderStyles(person) {
-  var hasGoogle = person.bookings.some(function (b) { return b.provider === 'google'; });
-  if (!hasGoogle) return '';
-  return '  <!-- Google Calendar Scheduling Button -->\n'
-    + '  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">';
-}
-
 function buildProviderScripts(person) {
   var lines = [];
-  var hasGoogle = person.bookings.some(function (b) { return b.provider === 'google'; });
   var hasHubspot = person.bookings.some(function (b) { return b.provider === 'hubspot'; });
 
-  if (hasGoogle) {
-    lines.push('  <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async><\/script>');
-  }
+  // Google needs no script: its booking page is framed in our own modal (buildProviderMounts).
   if (hasHubspot) {
     lines.push('  <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"><\/script>');
   }
@@ -335,10 +325,21 @@ function buildProviderScripts(person) {
 function buildProviderMounts(person) {
   var blocks = [];
 
-  // Google Calendar hidden mount divs
+  // Google Calendar: the appointment page framed in our own modal. Google's scheduling-button popup was dropped
+  // (2026-12-09): its stylesheet started painting the popup with a colour variable it never defines, so the popup
+  // turned see-through on this dark page, and its fixed 72px margins left a phone about 250px of calendar.
+  // The frame loads on first open (app.js), so the page doesn't fetch every calendar up front.
   person.bookings.forEach(function (b) {
     if (b.provider === 'google') {
-      blocks.push('  <div id="g-' + escapeHtml(b.duration) + '" class="g-mount" aria-hidden="true"></div>');
+      blocks.push(
+        '  <div class="modal modal--wide" id="modal-' + escapeHtml(b.duration) + '" aria-hidden="true">\n'
+        + '    <div class="modal__backdrop"></div>\n'
+        + '    <div class="modal__content" role="dialog" aria-modal="true" aria-label="' + escapeHtml(b.label) + ' with ' + escapeHtml(person.name) + '">\n'
+        + '      <button class="modal__close" aria-label="Close">&times;</button>\n'
+        + '      <iframe class="modal__frame" data-src="' + escapeHtml(b.url) + '" title="' + escapeHtml(b.label) + ' with ' + escapeHtml(person.name) + '"></iframe>\n'
+        + '    </div>\n'
+        + '  </div>'
+      );
     }
   });
 
@@ -536,7 +537,6 @@ async function main() {
       '{{bookingCards}}': bookingCards,
       '{{cardsClass}}': cardsClass,
       '{{emailPanel}}': buildEmailPanel(person),
-      '{{providerStyles}}': buildProviderStyles(person),
       '{{providerScripts}}': buildProviderScripts(person),
       '{{providerMounts}}': buildProviderMounts(person),
       '{{bookingConfig}}': buildBookingConfig(person),

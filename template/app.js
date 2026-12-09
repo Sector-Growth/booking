@@ -5,8 +5,9 @@
  * object (inlined by the build script) and delegates card clicks to the
  * appropriate provider (Google Calendar or HubSpot).
  *
- * Google Calendar: mounts hidden scheduling buttons, delegates clicks to them.
- * HubSpot: opens a custom modal overlay containing the HubSpot iframe embed.
+ * Both providers open our own modal overlay. Google Calendar: the modal frames
+ * the appointment page, loaded on first open. HubSpot: the modal holds the
+ * HubSpot embed, which its script mounts on page load.
  *
  * Also wires page-wide ambient hover effects — each card and the email panel
  * trigger a "mood" shift on the background layers.
@@ -17,53 +18,22 @@
 var providers = {
   google: {
     /**
-     * Mount Google's scheduling buttons into hidden containers.
-     * Google's script appends rendered buttons to <body> with class `qxCTlb`,
-     * not into the target containers we pass. We find them by label text.
-     */
-    mount: function (bookings) {
-      if (!window.calendar || !window.calendar.schedulingButton) return false;
-      for (var i = 0; i < bookings.length; i++) {
-        var b = bookings[i];
-        if (b.provider !== 'google') continue;
-        var target = document.getElementById('g-' + b.duration);
-        if (!target || target.dataset.mounted === '1') continue;
-        try {
-          window.calendar.schedulingButton.load({
-            url: b.url,
-            color: b.buttonColor,
-            label: b.buttonLabel,
-            target: target,
-          });
-          target.dataset.mounted = '1';
-        } catch (e) {
-          console.warn('[booking] Failed to mount Google button for', b.duration, e);
-        }
-      }
-      return true;
-    },
-
-    /**
-     * Find the Google-rendered button by its label text and click it.
-     * Falls back to opening the URL in a new tab.
+     * Open the modal and load the appointment page into its frame the first
+     * time, so the page doesn't fetch every calendar before anyone asks.
      */
     delegate: function (booking) {
-      var buttons = document.querySelectorAll('button.qxCTlb');
-      for (var i = 0; i < buttons.length; i++) {
-        if ((buttons[i].textContent || '').trim() === booking.buttonLabel) {
-          buttons[i].click();
-          return;
-        }
+      var modal = document.getElementById('modal-' + booking.duration);
+      var frame = modal && modal.querySelector('iframe[data-src]');
+      if (!frame) {
+        window.open(booking.url, '_blank', 'noopener,noreferrer');
+        return;
       }
-      window.open(booking.url, '_blank', 'noopener,noreferrer');
+      if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+      openModal(modal.id);
     },
   },
 
   hubspot: {
-    mount: function () {
-      // No-op — HubSpot's MeetingsEmbedCode.js auto-mounts the iframe.
-    },
-
     /**
      * Open the modal overlay for this HubSpot booking.
      */
@@ -115,22 +85,6 @@ function wireModals() {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeAllModals();
   });
-}
-
-/* ===== Google button mounting ===== */
-
-function ensureGoogleMounted(bookings) {
-  var googleBookings = bookings.filter(function (b) { return b.provider === 'google'; });
-  if (googleBookings.length === 0) return;
-  if (providers.google.mount(bookings)) return;
-  var attempts = 0;
-  var max = 30;
-  var interval = setInterval(function () {
-    attempts += 1;
-    if (providers.google.mount(bookings) || attempts >= max) {
-      clearInterval(interval);
-    }
-  }, 200);
 }
 
 /* ===== Card click delegation ===== */
@@ -216,7 +170,6 @@ wireBottomLight();
 window.addEventListener('load', function () {
   var config = window.BOOKING_CONFIG || {};
   var bookings = config.bookings || [];
-  ensureGoogleMounted(bookings);
   wireCardDelegation(bookings);
   wireModals();
   wireHoverAmbience();

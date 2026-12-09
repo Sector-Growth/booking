@@ -30,9 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Google Calendar Scheduling Button -->
-  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-
   <!-- Our styles -->
   <link rel="stylesheet" href="../assets/styles.css">
 
@@ -177,8 +174,20 @@
   </footer>
   </div>
 
-  <div id="g-30" class="g-mount" aria-hidden="true"></div>
-  <div id="g-60" class="g-mount" aria-hidden="true"></div>
+  <div class="modal modal--wide" id="modal-30" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-label="Quick intro &amp; scoping with Prash">
+      <button class="modal__close" aria-label="Close">&times;</button>
+      <iframe class="modal__frame" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0m0M0S4JliJAhghnQLoLfmvDF7cC9kn9z6c0exWUnWYW0nGc-KUuNGvhrpUdjGQreI-pqwx53I?gv=true" title="Quick intro &amp; scoping with Prash"></iframe>
+    </div>
+  </div>
+  <div class="modal modal--wide" id="modal-60" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-label="Deep-dive technical discussion with Prash">
+      <button class="modal__close" aria-label="Close">&times;</button>
+      <iframe class="modal__frame" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0vh4_WAF3rzjlTfbHfqbQWYOBucgDK210ykdULWqg_-sFLlVf1rF4TgZXN5yHg8HJG23iHH5N-?gv=true" title="Deep-dive technical discussion with Prash"></iframe>
+    </div>
+  </div>
 
   <script>
     var BOOKING_CONFIG = {
@@ -192,8 +201,6 @@
       "description": "A focused introduction to your needs and what we can do.",
       "ctaLabel": "Book 30 minutes",
       "url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0m0M0S4JliJAhghnQLoLfmvDF7cC9kn9z6c0exWUnWYW0nGc-KUuNGvhrpUdjGQreI-pqwx53I?gv=true",
-      "buttonLabel": "Book 30 Minutes",
-      "buttonColor": "#6BCFEE",
       "icon": "clock"
     },
     {
@@ -203,14 +210,12 @@
       "description": "Architecture, integrations, AI workflows — bring your toughest problems.",
       "ctaLabel": "Book 1 hour",
       "url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0vh4_WAF3rzjlTfbHfqbQWYOBucgDK210ykdULWqg_-sFLlVf1rF4TgZXN5yHg8HJG23iHH5N-?gv=true",
-      "buttonLabel": "Book 1 hour with Prash",
-      "buttonColor": "#1E4DA8",
       "icon": "layers"
     }
   ]
 };
   </script>
-  <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+
   <script src="../assets/app.js" defer></script>
 </body>
 </html>

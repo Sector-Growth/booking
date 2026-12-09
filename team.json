@@ -14,8 +14,6 @@
         "description": "A focused introduction to your needs and what we can do.",
         "ctaLabel": "Book 30 minutes",
         "url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0m0M0S4JliJAhghnQLoLfmvDF7cC9kn9z6c0exWUnWYW0nGc-KUuNGvhrpUdjGQreI-pqwx53I?gv=true",
-        "buttonLabel": "Book 30 Minutes",
-        "buttonColor": "#6BCFEE",
         "icon": "clock"
       },
       {
@@ -25,8 +23,6 @@
         "description": "Architecture, integrations, AI workflows — bring your toughest problems.",
         "ctaLabel": "Book 1 hour",
         "url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0vh4_WAF3rzjlTfbHfqbQWYOBucgDK210ykdULWqg_-sFLlVf1rF4TgZXN5yHg8HJG23iHH5N-?gv=true",
-        "buttonLabel": "Book 1 hour with Prash",
-        "buttonColor": "#1E4DA8",
         "icon": "layers"
       }
     ],

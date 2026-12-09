@@ -468,8 +468,8 @@ body {
   transform: translateX(3px);
 }
 
-/* HubSpot meeting modal — custom overlay that wraps the HubSpot iframe embed.
-   Hidden by default via aria-hidden; shown when the booking card is clicked. */
+/* Booking modal — our own overlay around the provider's booking page (the HubSpot embed, or the framed Google
+   Calendar appointment page). Hidden by default via aria-hidden; shown when the booking card is clicked. */
 .modal {
   position: fixed;
   inset: 0;
@@ -534,6 +534,26 @@ body {
 
 .modal__close:hover {
   background: rgba(0, 0, 0, 0.7);
+}
+
+/* Google Calendar's appointment page lays out a week of times, so its modal is wide. The frame carries its own
+   white ground: the appointment page itself paints none. */
+.modal--wide .modal__content {
+  width: min(1180px, calc(100vw - 48px));
+  height: min(880px, calc(100vh - 48px));
+}
+
+/* Clear of the frame's own scrollbar, which is always visible on Windows */
+.modal--wide .modal__close {
+  right: 24px;
+}
+
+.modal__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
 }
 
 .modal .meetings-iframe-container {
@@ -1363,34 +1383,6 @@ body {
   outline-color: #7BB1F0;
 }
 
-/* Google scheduling button mount points — kept in the DOM so the Google
-   script has somewhere to "target", but positioned off-screen so they're
-   never visible. */
-.g-mount {
-  position: fixed !important;
-  left: -10000px !important;
-  top: -10000px !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-  opacity: 0 !important;
-}
-
-/* Google's scheduling-button script appends its rendered buttons directly
-   to <body> (not into our target containers), so we hide them globally.
-   Our custom cards delegate their click to these buttons via JS. */
-button.qxCTlb {
-  position: fixed !important;
-  left: -10000px !important;
-  top: -10000px !important;
-  width: 1px !important;
-  height: 1px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  clip: rect(0 0 0 0) !important;
-}
-
 /* ---------- 7. Responsive ---------- */
 
 /* One booking option (Sean, Nijat): the card spans the column like everything under it, laid out in a row */
@@ -1542,6 +1534,14 @@ button.qxCTlb {
     height: 85vh;
     width: 96vw;
     border-radius: 12px;
+  }
+
+  /* A phone gets the whole screen for the Google calendar */
+  .modal--wide .modal__content {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
   }
 
   .card {
